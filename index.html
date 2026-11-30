@@ -155,7 +155,7 @@ img { max-width: 100%; display: block; }
 .sheet { background: var(--color-paper-hi); box-shadow: var(--shadow-card); border-radius: var(--radius); overflow: hidden; display: grid; }
 .sheet .slot { aspect-ratio: 4 / 3; border-radius: 0; }
 .sheet-body { padding: var(--space-lg); display: grid; gap: var(--space-md); }
-.sheet-name { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.sheet-name { display: flex; align-items: baseline; gap: var(--space-sm); }
 .sheet-name h2 { font-size: var(--text-2xl); }
 .sheet-name .note { color: var(--color-brass); font-weight: 600; }
 .sheet dl { margin: 0; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); border-top: 1px solid var(--color-rule); padding-top: var(--space-md); }
@@ -192,8 +192,9 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .record { border-top: 2px solid var(--color-green); }
 .record li { padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-bottom: 1px solid var(--color-rule); position: relative; }
 .record li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 1px; background: var(--color-brass); }
-.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); }
+.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); max-width: 880px; }
 .awards .slot { aspect-ratio: 3 / 4; font-size: var(--text-xs); }
+.split > .awards { grid-column: 1 / -1; }
 
 /* tenants */
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); max-width: 720px; }
@@ -218,7 +219,8 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .terms li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
 .terms li span:first-child { color: var(--color-muted); }
 .terms li span:last-child { font-weight: 600; text-align: right; }
-.price .btn { width: 100%; }
+.price .btn { width: 100%; align-self: end; }
+.price { grid-template-rows: auto auto 1fr auto; }
 .incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
 .incl h3 { color: var(--color-green-ink); margin-bottom: var(--space-sm); }
 .incl ul { border-top: 1px solid var(--color-green-rule); }
@@ -367,6 +369,18 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 
 .slot--doc { background: var(--color-paper-hi); box-shadow: var(--shadow-card); }
 .slot--doc > img { object-fit: contain; padding: 6px; }
+.slot--map { padding: 0; }
+.slot--map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shorts-title { margin-top: var(--space-2xl); margin-bottom: var(--space-md); }
+.shorts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
+.shorts li { scroll-snap-align: start; display: grid; gap: var(--space-xs); align-content: start; }
+.shorts li p { font-size: var(--text-sm); color: var(--color-ink-2); }
+.short { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden; background: var(--color-night); box-shadow: var(--shadow-card); }
+.short iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 60rem) { .shorts { grid-auto-columns: 62%; } }
+@media (max-width: 40rem) { .shorts { grid-auto-columns: 72%; } }
+.colophon .links a { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.colophon .links svg { flex: none; color: var(--color-brass-light); }
 </style>
 
 </head>
@@ -414,7 +428,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
     <aside class="sheet crop" aria-label="운영자 소개">
       <div class="slot"><img src="photos/01.jpg" alt="운영자 안태연 세무사" width="780" height="585"></div>
       <div class="sheet-body">
-      <div class="sheet-name"><h2>세무사 안태연</h2><span class="note">운영자</span></div>
+      <div class="sheet-name"><span class="note">운영자</span><h2>세무사 안태연</h2></div>
       <dl>
         <dt>세무사 합격</dt><dd class="num">2008년</dd>
         <dt>전문</dt><dd>세무조사, 조세불복</dd>
@@ -433,7 +447,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
       <p>입주 상담 때 가장 많이 듣는 이야기 여섯 가지입니다. 가까운 것을 눌러 보세요. 같은 상황으로 지금 이 주소를 쓰고 있는 대표님들도 함께 보여 드립니다.</p>
     </div>
     <div class="situ-tabs" role="tablist" aria-label="상황 고르기">
-      <button class="chip" role="tab" id="t-s1" aria-controls="s1" aria-selected="true">회사를 나와 컨설팅을 시작해요</button>
+      <button class="chip" role="tab" id="t-s1" aria-controls="s1" aria-selected="true">퇴사 후 컨설팅 사업을 시작해요</button>
       <button class="chip" role="tab" id="t-s2" aria-controls="s2" aria-selected="false" tabindex="-1">온라인 판매, 수입·도매를 해요</button>
       <button class="chip" role="tab" id="t-s3" aria-controls="s3" aria-selected="false" tabindex="-1">법인을 처음 세워요</button>
       <button class="chip" role="tab" id="t-s4" aria-controls="s4" aria-selected="false" tabindex="-1">쓰던 비상주 업체가 문을 닫아요</button>
@@ -574,12 +588,12 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
         <li>노원세무서장, 서울지방국세청장, 서울특별시장, 노원구청장, 국회의원 표창</li>
         <li>송정택스 기장 고객 중 세무조사를 받은 곳 0건(직접 기장 수행 이후)</li>
       </ul>
-      <div class="awards">
-        <div class="slot slot--doc crop"><img src="photos/02.jpg" alt="서울특별시장 표창장, 2024년" width="774" height="1100" loading="lazy"></div>
-        <div class="slot slot--doc crop"><img src="photos/03.jpg" alt="노원구소기업소상공인연합회 세무자문위원 위촉장, 2023년" width="778" height="1100" loading="lazy"></div>
-        <div class="slot slot--doc crop"><img src="photos/04.jpg" alt="노원세무서장 표창장, 2022년" width="774" height="1100" loading="lazy"></div>
-        <div class="slot slot--doc crop"><img src="photos/05.jpg" alt="서울지방국세청장 표창장, 2015년" width="779" height="1100" loading="lazy"></div>
-      </div>
+    </div>
+    <div class="awards">
+      <div class="slot slot--doc crop"><img src="photos/02.jpg" alt="서울특별시장 표창장, 2024년" width="774" height="1100" loading="lazy"></div>
+      <div class="slot slot--doc crop"><img src="photos/03.jpg" alt="노원구소기업소상공인연합회 세무자문위원 위촉장, 2023년" width="778" height="1100" loading="lazy"></div>
+      <div class="slot slot--doc crop"><img src="photos/04.jpg" alt="노원세무서장 표창장, 2022년" width="774" height="1100" loading="lazy"></div>
+      <div class="slot slot--doc crop"><img src="photos/05.jpg" alt="서울지방국세청장 표창장, 2015년" width="779" height="1100" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -587,14 +601,23 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 <section class="section" id="video" aria-labelledby="h-video">
   <div class="container">
     <div class="section-head">
-      <h2 id="h-video">세무사 안태연의 최근 영상</h2>
+      <h2 id="h-video">안태연 세무사의 최근 영상</h2>
       <p>유튜브 채널 "세무조사는 안태연 세무사"에 새 영상이 올라오면 여기에도 자동으로 보입니다. 상담 전에 운영자가 어떤 사람인지 먼저 보셔도 좋습니다.</p>
     </div>
     <div class="video-wrap">
       <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUiIzZP7Oi8ssuGuV1w3ljrg" title="세무조사는 안태연 세무사 최근 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </div>
+
+    <h3 class="shorts-title">최근 쇼츠</h3>
+    <ul class="shorts" aria-label="최근 쇼츠, 옆으로 넘겨 보세요">
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/t7cV7U9_1AA" title="쇼츠: 이름 하나 빌려줬다 인생 나락 감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>이름 하나 빌려줬다 인생 나락 감</p></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/2dcJW7z68YQ" title="쇼츠: 너 관리자 해라 믿었다 인생 나락감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>너 관리자 해라 믿었다 인생 나락감</p></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/gVcV-H87rj0" title="쇼츠: 세무조사로 알게 된 인생 나락가는 사기" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>세무조사로 알게 된 인생 나락가는 사기</p></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/gx3TzKCIwhc" title="쇼츠: 세무조사로 밝혀진 신분증 줬더니 14개 회사 대표" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>세무조사로 밝혀진 신분증 줬더니 14개 회사 대표</p></li>
+    </ul>
     <div class="actions" style="margin-top: var(--space-lg)">
       <a class="btn" href="https://www.youtube.com/@helptaxking/videos" target="_blank" rel="noopener">채널에서 영상 모두 보기</a>
+      <a class="btn" href="https://www.youtube.com/@helptaxking/shorts" target="_blank" rel="noopener">쇼츠 모두 보기</a>
     </div>
   </div>
 </section>
@@ -607,7 +630,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
     <div class="split">
       <div class="prose">
         <p>몇 년 전, 월 1~2만원에 전국 사업자에게 주소를 빌려주던 비상주 플랫폼이 있었습니다. 지금은 서비스가 끝났습니다.</p>
-        <p>주소를 빌려준 곳이 문을 닫으면 우편 받을 곳을 새로 찾고, 세무서에 사업장 이전을 신고하고, 거래처에 바뀐 주소를 알려야 합니다. 그 시간은 본업에서 빠집니다.</p>
+        <p>주소를 빌려준 곳이 문을 닫으면 우편 받을 곳을 새로 찾고, 세무서에 사업장 이전을 신고하고, 거래처에 바뀐 주소를 알려야 합니다. 본업에 집중해도 모자란 시간인데, 다른 일을 하느라 시간을 계속 쓰게 됩니다.</p>
         <p>그래서 비상주 사무실을 고를 때는 가격과 함께 계약 상대방이 누구인지, 실제 공간을 누가 관리하는지, 문제가 생기면 누구와 이야기할 수 있는지를 봐 주셨으면 합니다.</p>
       </div>
       <div class="table-wrap">
@@ -783,7 +806,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
       <div>
         <h3>따로 정하는 것</h3>
         <ul>
-          <li>광고성, 국세, 지방세, 4대보험 우편은 직접 송달 장소 변경</li>
+          <li>광고성 홍보물은 제외하고, 중요한 우편물인 국세, 지방세, 4대보험은 송달장소를 변경하는 방법을 안내해 드립니다.</li>
           <li>반품 택배는 계약 전 별도 협의</li>
           <li>세무기장은 송정택스에 별도 의뢰, 처음 12개월 기장료 20% 할인(결산료 제외)</li>
           <li>자유석, 고정석, 1인실, 2인실은 공간을 보시고 상담 때 안내</li>
@@ -817,7 +840,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
       <p>서울 노원구 노해로 491 4층(상계동, 중앙빌딩), 문화의 거리 입구에 있습니다. 노원세무서와 노원구청도 가깝습니다.</p>
     </div>
     <div class="gallery">
-      <a class="slot slot--place" href="https://naver.me/FoXLHv0x" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>네이버 플레이스</b><span>노원역 4번 출구 도보 1분<br>노해로 491, 4층</span><em>길찾기·리뷰 보기</em></a>
+      <div class="slot slot--map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EB%85%B8%ED%95%B4%EB%A1%9C%20491&amp;z=17&amp;hl=ko&amp;output=embed" title="비즈라운지 노원 위치 지도, 서울 노원구 노해로 491 4층" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="slot"><img src="photos/07.jpg" alt="안내데스크 옆 상담 테이블" width="1536" height="1024" loading="lazy"></div>
       <div class="slot"><img src="photos/08.jpg" alt="TV가 있는 회의실" width="1536" height="1024" loading="lazy"></div>
       <div class="slot"><img src="photos/09.jpg" alt="창가 쪽 칸막이 좌석" width="1536" height="1024" loading="lazy"></div>
@@ -898,13 +921,13 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
   <div class="container">
     <div>
       <p class="wordmark">비즈라운지 노원</p>
-      <p style="margin-top: var(--space-md)">대표 안태연 세무사<br>서울특별시 노원구 노해로 491, 4층</p>
+      <p style="margin-top: var(--space-md)">공유오피스 비상주사무실 비즈라운지 노원본점<br>대표 안태연 | 서울특별시 노원구 노해로 491 4층 | 0507-1349-0544</p>
     </div>
-    <ul>
-      <li><a href="https://blog.naver.com/biz_lounge" target="_blank" rel="noopener">비즈라운지 네이버 블로그</a></li>
-      <li><a href="https://m.place.naver.com/place/1950394293/home" target="_blank" rel="noopener">비즈라운지 네이버 플레이스</a></li>
-      <li><a href="https://www.youtube.com/@helptaxking" target="_blank" rel="noopener">유튜브 "세무조사는 안태연 세무사"</a></li>
-      <li><a href="https://www.helptax.kr/" target="_blank" rel="noopener">세무법인 송정택스 홈페이지</a></li>
+    <ul class="links">
+      <li><a href="https://blog.naver.com/biz_lounge" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>비즈라운지 네이버 블로그</a></li>
+      <li><a href="https://m.place.naver.com/place/1950394293/home" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>비즈라운지 네이버 플레이스</a></li>
+      <li><a href="https://www.youtube.com/@helptaxking" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>유튜브 "세무조사는 안태연 세무사"</a></li>
+      <li><a href="https://www.helptax.kr/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>세무법인 송정택스 홈페이지</a></li>
     </ul>
   </div>
 </footer>
@@ -948,6 +971,16 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
       if (v && v.indexOf('#') !== 0) el.textContent = v;
     });
   }).catch(function(){});
+})();
+</script>
+<script>
+/* PC에서는 네이버 플레이스 링크를 PC 지도 화면으로 연다 */
+(function () {
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+  document.querySelectorAll('a[href^="https://m.place.naver.com/place/1950394293/"]').forEach(function (a) {
+    var tab = a.getAttribute('href').split('/place/1950394293/')[1] || 'home';
+    a.href = 'https://map.naver.com/p/entry/place/1950394293?placePath=' + encodeURIComponent('/' + tab);
+  });
 })();
 </script>
 </body>

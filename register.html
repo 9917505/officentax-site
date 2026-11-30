@@ -346,6 +346,8 @@ figure { margin: 0; }
 .slot--place b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); }
 .slot--place span { color: var(--color-green-muted); font-size: var(--text-sm); line-height: 1.5; }
 .slot--place em { font-style: normal; font-weight: 600; font-size: var(--text-sm); color: var(--color-green-ink); border-bottom: 1px solid var(--color-brass-light); }
+.colophon .links a { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.colophon .links svg { flex: none; color: var(--color-brass-light); }
 </style>
 
 </head>
@@ -458,15 +460,25 @@ figure { margin: 0; }
   <div class="container">
     <div>
       <p class="wordmark">비즈라운지 노원</p>
-      <p style="margin-top: var(--space-md)">대표 안태연 세무사<br>서울특별시 노원구 노해로 491, 4층</p>
+      <p style="margin-top: var(--space-md)">공유오피스 비상주사무실 비즈라운지 노원본점<br>대표 안태연 | 서울특별시 노원구 노해로 491 4층 | 0507-1349-0544</p>
     </div>
-    <ul>
-      <li><a href="https://blog.naver.com/biz_lounge" target="_blank" rel="noopener">비즈라운지 네이버 블로그</a></li>
-      <li><a href="https://m.place.naver.com/place/1950394293/home" target="_blank" rel="noopener">비즈라운지 네이버 플레이스</a></li>
-      <li><a href="https://www.youtube.com/@helptaxking" target="_blank" rel="noopener">유튜브 "세무조사는 안태연 세무사"</a></li>
-      <li><a href="https://www.helptax.kr/" target="_blank" rel="noopener">세무법인 송정택스 홈페이지</a></li>
+    <ul class="links">
+      <li><a href="https://blog.naver.com/biz_lounge" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>비즈라운지 네이버 블로그</a></li>
+      <li><a href="https://m.place.naver.com/place/1950394293/home" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>비즈라운지 네이버 플레이스</a></li>
+      <li><a href="https://www.youtube.com/@helptaxking" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>유튜브 "세무조사는 안태연 세무사"</a></li>
+      <li><a href="https://www.helptax.kr/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>세무법인 송정택스 홈페이지</a></li>
     </ul>
   </div>
 </footer>
+<script>
+/* PC에서는 네이버 플레이스 링크를 PC 지도 화면으로 연다 */
+(function () {
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+  document.querySelectorAll('a[href^="https://m.place.naver.com/place/1950394293/"]').forEach(function (a) {
+    var tab = a.getAttribute('href').split('/place/1950394293/')[1] || 'home';
+    a.href = 'https://map.naver.com/p/entry/place/1950394293?placePath=' + encodeURIComponent('/' + tab);
+  });
+})();
+</script>
 </body>
 </html>

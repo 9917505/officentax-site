@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /register.html
+Sitemap: https://www.officentax.co.kr/sitemap.xml

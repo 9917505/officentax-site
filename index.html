@@ -191,7 +191,10 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .prose { display: grid; gap: var(--space-md); color: var(--color-ink-2); max-width: 60ch; }
 .record { border-top: 2px solid var(--color-green); }
 .record li { padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-bottom: 1px solid var(--color-rule); position: relative; }
-.record li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 1px; background: var(--color-brass); }
+.record-col { display: flex; align-self: stretch; }
+.record-col .record { flex: 1; display: grid; grid-auto-rows: 1fr; }
+.record-col .record li { display: flex; align-items: center; }
+.record li::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 1px; background: var(--color-brass); }
 .awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); }
 .awards .slot { aspect-ratio: 3 / 4; font-size: var(--text-xs); }
 .split > .awards { grid-column: 1 / -1; }
@@ -585,7 +588,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         <a class="btn" href="https://www.youtube.com/@helptaxking" target="_blank" rel="noopener">유튜브 "세무조사는 안태연 세무사"</a>
       </div>
     </div>
-    <div>
+    <div class="record-col">
       <ul class="record">
         <li>2008년 세무사 합격, 18년 경력</li>
         <li>세무법인 송정택스 대표세무사</li>

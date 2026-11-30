@@ -373,7 +373,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .slot--doc { background: var(--color-paper-hi); box-shadow: var(--shadow-card); }
 .slot--doc > img { object-fit: contain; padding: 6px; }
 .slot--map { padding: 0; }
-.slot--map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.slot--map iframe, .slot--map #nmap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .shorts-title { margin-top: var(--space-2xl); margin-bottom: var(--space-md); }
 .shorts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
 .shorts li { scroll-snap-align: start; display: grid; gap: var(--space-xs); align-content: start; }
@@ -854,7 +854,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <p>서울 노원구 노해로 491 4층(상계동, 중앙빌딩), 문화의 거리 입구에 있습니다. 노원세무서와 노원구청도 가깝습니다.</p>
     </div>
     <div class="gallery">
-      <div class="slot slot--map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EB%85%B8%ED%95%B4%EB%A1%9C%20491&amp;z=17&amp;hl=ko&amp;output=embed" title="비즈라운지 노원 위치 지도, 서울 노원구 노해로 491 4층" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="slot slot--map"><div id="nmap" role="region" aria-label="비즈라운지 노원 위치 지도, 서울 노원구 노해로 491 4층"></div></div>
       <div class="slot"><img src="photos/07.jpg" alt="안내데스크 옆 상담 테이블" width="1536" height="1024" loading="lazy"></div>
       <div class="slot"><img src="photos/08.jpg" alt="TV가 있는 회의실" width="1536" height="1024" loading="lazy"></div>
       <div class="slot"><img src="photos/09.jpg" alt="창가 쪽 칸막이 좌석" width="1536" height="1024" loading="lazy"></div>
@@ -995,6 +995,36 @@ a.slot--doc:hover { transform: translateY(-2px); }
     var tab = a.getAttribute('href').split('/place/1950394293/')[1] || 'home';
     a.href = 'https://map.naver.com/p/entry/place/1950394293?placePath=' + encodeURIComponent('/' + tab);
   });
+})();
+</script>
+<script>
+(function () {
+  var el = document.getElementById('nmap');
+  if (!el) return;
+  var POS = [37.6550353, 127.0626555]; /* 노해로 491 */
+  var GOOGLE = 'https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%85%B8%EC%9B%90%EA%B5%AC%20%EB%85%B8%ED%95%B4%EB%A1%9C%20491&z=17&hl=ko&output=embed';
+  function fallback() {
+    el.innerHTML = '<iframe src="' + GOOGLE + '" title="비즈라운지 노원 위치 지도" loading="lazy"></iframe>';
+  }
+  window.navermap_authFailure = fallback;
+  function load() {
+    var s = document.createElement('script');
+    s.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=kutaqzqqmm';
+    s.onerror = fallback;
+    s.onload = function () {
+      if (!window.naver || !naver.maps) return fallback();
+      var at = new naver.maps.LatLng(POS[0], POS[1]);
+      var map = new naver.maps.Map(el, { center: at, zoom: 17, scrollWheel: false, zoomControl: true });
+      new naver.maps.Marker({ position: at, map: map, title: '비즈라운지 노원' });
+    };
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '400px' });
+    io.observe(el);
+  } else { load(); }
 })();
 </script>
 </body>

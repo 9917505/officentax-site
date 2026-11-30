@@ -192,7 +192,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .record { border-top: 2px solid var(--color-green); }
 .record li { padding: var(--space-sm) 0 var(--space-sm) var(--space-lg); border-bottom: 1px solid var(--color-rule); position: relative; }
 .record li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 10px; height: 1px; background: var(--color-brass); }
-.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); max-width: 880px; }
+.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); }
 .awards .slot { aspect-ratio: 3 / 4; font-size: var(--text-xs); }
 .split > .awards { grid-column: 1 / -1; }
 
@@ -381,6 +381,12 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 @media (max-width: 40rem) { .shorts { grid-auto-columns: 72%; } }
 .colophon .links a { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .colophon .links svg { flex: none; color: var(--color-brass-light); }
+.risks { display: grid; gap: var(--space-sm); margin-top: var(--space-lg); }
+.risks li { display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); background: var(--color-paper-hi); border: 1px solid var(--color-rule); border-left: 3px solid var(--color-green); border-radius: 0 var(--radius) var(--radius) 0; }
+.risks b { font-family: var(--font-display); font-weight: 700; color: var(--color-ink); }
+.risks span { font-size: var(--text-sm); color: var(--color-ink-2); }
+a.slot--doc { transition: transform var(--dur-short) var(--ease-out); }
+a.slot--doc:hover { transform: translateY(-2px); }
 </style>
 
 </head>
@@ -590,10 +596,10 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
       </ul>
     </div>
     <div class="awards">
-      <div class="slot slot--doc crop"><img src="photos/02.jpg" alt="서울특별시장 표창장, 2024년" width="774" height="1100" loading="lazy"></div>
-      <div class="slot slot--doc crop"><img src="photos/03.jpg" alt="노원구소기업소상공인연합회 세무자문위원 위촉장, 2023년" width="778" height="1100" loading="lazy"></div>
-      <div class="slot slot--doc crop"><img src="photos/04.jpg" alt="노원세무서장 표창장, 2022년" width="774" height="1100" loading="lazy"></div>
-      <div class="slot slot--doc crop"><img src="photos/05.jpg" alt="서울지방국세청장 표창장, 2015년" width="779" height="1100" loading="lazy"></div>
+      <a class="slot slot--doc crop" href="photos/02.jpg" target="_blank" rel="noopener" aria-label="크게 보기"><img src="photos/02.jpg" alt="서울특별시장 표창장, 2024년" width="774" height="1100" loading="lazy"></a>
+      <a class="slot slot--doc crop" href="photos/03.jpg" target="_blank" rel="noopener" aria-label="크게 보기"><img src="photos/03.jpg" alt="노원구소기업소상공인연합회 세무자문위원 위촉장, 2023년" width="778" height="1100" loading="lazy"></a>
+      <a class="slot slot--doc crop" href="photos/04.jpg" target="_blank" rel="noopener" aria-label="크게 보기"><img src="photos/04.jpg" alt="노원세무서장 표창장, 2022년" width="774" height="1100" loading="lazy"></a>
+      <a class="slot slot--doc crop" href="photos/05.jpg" target="_blank" rel="noopener" aria-label="크게 보기"><img src="photos/05.jpg" alt="서울지방국세청장 표창장, 2015년" width="779" height="1100" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -632,6 +638,11 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
         <p>몇 년 전, 월 1~2만원에 전국 사업자에게 주소를 빌려주던 비상주 플랫폼이 있었습니다. 지금은 서비스가 끝났습니다.</p>
         <p>주소를 빌려준 곳이 문을 닫으면 우편 받을 곳을 새로 찾고, 세무서에 사업장 이전을 신고하고, 거래처에 바뀐 주소를 알려야 합니다. 본업에 집중해도 모자란 시간인데, 다른 일을 하느라 시간을 계속 쓰게 됩니다.</p>
         <p>그래서 비상주 사무실을 고를 때는 가격과 함께 계약 상대방이 누구인지, 실제 공간을 누가 관리하는지, 문제가 생기면 누구와 이야기할 수 있는지를 봐 주셨으면 합니다.</p>
+        <ul class="risks">
+          <li><b>불량 사업자와 같은 주소</b><span>입주 심사 없이 누구나 받는 곳은 폐업·체납 사업자가 섞이기 쉽습니다. 같은 주소에 문제가 생기면 그 주소의 다른 사업자까지 세무서의 눈에 띕니다.</span></li>
+          <li><b>세무서의 확인 연락</b><span>사업장 현장 확인이나 서류 요청이 왔을 때 주소지에서 응대할 사람이 없으면, 대표님이 직접 해명 자료를 챙겨야 합니다.</span></li>
+          <li><b>다시 드는 시간</b><span>주소 이전, 사업자등록 정정, 거래처와 은행·카드사 주소 변경까지 며칠이 그대로 사라집니다.</span></li>
+        </ul>
       </div>
       <div class="table-wrap">
         <table class="compare">

@@ -138,6 +138,7 @@ img { max-width: 100%; display: block; }
 .hero .trust { border-top-color: var(--color-night-rule); }
 .hero .trust b { color: var(--color-brass-light); }
 .hero .trust span { color: var(--color-night-ink); }
+.hero .trust b span { color: inherit; }
 .hero .btn:not(.btn--primary) { border-color: var(--color-night-ink); color: var(--color-green-ink); }
 .hero .btn:not(.btn--primary):hover { background: var(--color-night-2); }
 .hero .btn--primary { background: var(--color-green); border-color: var(--color-brass-light); color: var(--color-green-ink); }
@@ -150,6 +151,7 @@ img { max-width: 100%; display: block; }
 .trust div { display: grid; gap: var(--space-2xs); }
 .trust b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-green); }
 .trust span { font-size: var(--text-sm); color: var(--color-muted); }
+.trust b span { font: inherit; color: inherit; }
 
 /* operator card */
 .sheet { background: var(--color-paper-hi); box-shadow: var(--shadow-card); border-radius: var(--radius); overflow: hidden; display: grid; }
@@ -379,6 +381,8 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .shorts-title { margin-top: var(--space-2xl); margin-bottom: var(--space-md); }
 .shorts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
 .shorts li { scroll-snap-align: start; display: grid; gap: var(--space-xs); align-content: start; }
+.quote-link { color: inherit; text-decoration: none; }
+.quote-link:hover { text-decoration: underline; }
 .shorts li p { font-size: var(--text-sm); color: var(--color-ink-2); }
 .short { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden; background: var(--color-night); box-shadow: var(--shadow-card); }
 .short iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -482,9 +486,9 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers" data-peers="s1">
         <h3>같은 상황의 입주사</h3><!-- peers:start -->
-        <div class="peer"><b>신○○ 대표, 49세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2021년 05월</span></div>
-        <div class="peer"><b>조○○ 대표, 47세</b><span>경영 컨설팅업 · 법인</span><span class="since">입주 2022년 01월</span></div>
-        <div class="peer"><b>주○○ 대표, 54세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2022년 05월</span></div>
+        <div class="peer"><b>신○○ 대표님, 49세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2021년 05월</span></div>
+        <div class="peer"><b>조○○ 대표님, 47세</b><span>경영 컨설팅업 · 법인</span><span class="since">입주 2022년 01월</span></div>
+        <div class="peer"><b>주○○ 대표님, 54세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2022년 05월</span></div>
         <!-- peers:end -->
       </div>
     </div>
@@ -500,9 +504,9 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers" data-peers="s2">
         <h3>같은 상황의 입주사</h3><!-- peers:start -->
-        <div class="peer"><b>김○○ 대표, 45세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 02월</span></div>
-        <div class="peer"><b>유○○ 대표, 69세</b><span>전자상거래 · 개인사업자</span><span class="since">입주 2021년 03월</span></div>
-        <div class="peer"><b>박○○ 대표, 64세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
+        <div class="peer"><b>김○○ 대표님, 45세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 02월</span></div>
+        <div class="peer"><b>유○○ 대표님, 69세</b><span>전자상거래 · 개인사업자</span><span class="since">입주 2021년 03월</span></div>
+        <div class="peer"><b>박○○ 대표님, 64세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
         <!-- peers:end -->
       </div>
     </div>
@@ -518,9 +522,9 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers" data-peers="s3">
         <h3>같은 상황의 입주사</h3><!-- peers:start -->
-        <div class="peer"><b>지○○ 대표, 54세</b><span>비거주용건물공급업 · 법인</span><span class="since">입주 2025년 03월</span></div>
-        <div class="peer"><b>정○○ 대표, 49세</b><span>보험 대리업 · 법인</span><span class="since">입주 2025년 06월</span></div>
-        <div class="peer"><b>한○○ 대표, 44세</b><span>정보통신업 · 법인</span><span class="since">입주 2025년 09월</span></div>
+        <div class="peer"><b>지○○ 대표님, 54세</b><span>비거주용건물공급업 · 법인</span><span class="since">입주 2025년 03월</span></div>
+        <div class="peer"><b>정○○ 대표님, 49세</b><span>보험 대리업 · 법인</span><span class="since">입주 2025년 06월</span></div>
+        <div class="peer"><b>한○○ 대표님, 44세</b><span>정보통신업 · 법인</span><span class="since">입주 2025년 09월</span></div>
         <!-- peers:end -->
       </div>
     </div>
@@ -552,9 +556,9 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers" data-peers="s5">
         <h3>같은 상황의 입주사</h3><!-- peers:start -->
-        <div class="peer"><b>김○○ 대표, 65세</b><span>국내외여행사 · 법인</span><span class="since">입주 2021년 02월</span></div>
-        <div class="peer"><b>지○○ 대표, 52세</b><span>여행사업 · 법인</span><span class="since">입주 2022년 04월</span></div>
-        <div class="peer"><b>김○○ 대표, 53세</b><span>국내외여행업 · 개인사업자</span><span class="since">입주 2023년 01월</span></div>
+        <div class="peer"><b>김○○ 대표님, 65세</b><span>국내외여행사 · 법인</span><span class="since">입주 2021년 02월</span></div>
+        <div class="peer"><b>지○○ 대표님, 52세</b><span>여행사업 · 법인</span><span class="since">입주 2022년 04월</span></div>
+        <div class="peer"><b>김○○ 대표님, 53세</b><span>국내외여행업 · 개인사업자</span><span class="since">입주 2023년 01월</span></div>
         <!-- peers:end -->
       </div>
     </div>
@@ -570,9 +574,9 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers" data-peers="s6">
         <h3>같은 상황의 입주사</h3><!-- peers:start -->
-        <div class="peer"><b>김○○ 대표, 65세</b><span>창호자재 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
-        <div class="peer"><b>조○○ 대표, 67세</b><span>부동산 중계 · 개인사업자</span><span class="since">입주 2024년 04월</span></div>
-        <div class="peer"><b>노○○ 대표, 64세</b><span>시설물유지관리공사업(경미한공사) · 개인사업자</span><span class="since">입주 2024년 10월</span></div>
+        <div class="peer"><b>김○○ 대표님, 65세</b><span>창호자재 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
+        <div class="peer"><b>조○○ 대표님, 67세</b><span>부동산 중개 · 개인사업자</span><span class="since">입주 2024년 04월</span></div>
+        <div class="peer"><b>노○○ 대표님, 64세</b><span>시설물유지관리공사업(경미한공사) · 개인사업자</span><span class="since">입주 2024년 10월</span></div>
         <!-- peers:end -->
       </div>
     </div>
@@ -630,7 +634,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container">
     <div class="section-head">
       <h2 id="h-video">안태연 세무사의 최근 영상</h2>
-      <p>유튜브 채널 "세무조사는 안태연 세무사"에 새 영상이 올라오면 여기에도 자동으로 보입니다. 상담 전에 운영자가 어떤 사람인지 먼저 보셔도 좋습니다.</p>
+      <p>유튜브 채널 "세무조사는 안태연 세무사"에서 상담 전에 운영자가 어떤 사람인지 먼저 보셔도 좋습니다.</p>
     </div>
     <div class="video-wrap">
       <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFiIzZP7Oi8ssuGuV1w3ljrg" title="세무조사는 안태연 세무사 최근 영상" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -638,10 +642,10 @@ a.slot--doc:hover { transform: translateY(-2px); }
 
     <h3 class="shorts-title">최근 쇼츠</h3>
     <ul class="shorts" aria-label="최근 쇼츠, 옆으로 넘겨 보세요"><!-- shorts:start -->
-      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/CdQF4hpqp4M" title="쇼츠: 세무사 인생 나락확정짓는 한 마디" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>세무사 인생 나락확정짓는 한 마디</p></li>
-      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/t7cV7U9_1AA" title="쇼츠: 이름 하나 빌려줬다 인생 나락 감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>이름 하나 빌려줬다 인생 나락 감</p></li>
-      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/2dcJW7z68YQ" title="쇼츠: 너 관리자 해라 믿었다 인생 나락감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>너 관리자 해라 믿었다 인생 나락감</p></li>
-      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/gVcV-H87rj0" title="쇼츠: 세무조사로 알게 된 인생 나락가는 사기" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p>세무조사로 알게 된 인생 나락가는 사기</p></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/CdQF4hpqp4M" title="쇼츠: 세무사 인생 나락확정짓는 한 마디" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/t7cV7U9_1AA" title="쇼츠: 이름 하나 빌려줬다 인생 나락 감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/2dcJW7z68YQ" title="쇼츠: 너 관리자 해라 믿었다 인생 나락감" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></li>
+      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/gVcV-H87rj0" title="쇼츠: 세무조사로 알게 된 인생 나락가는 사기" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></li>
     <!-- shorts:end --></ul>
     <div class="actions" style="margin-top: var(--space-lg)">
       <a class="btn" href="https://www.youtube.com/@helptaxking/videos" target="_blank" rel="noopener">채널에서 영상 모두 보기</a>
@@ -680,8 +684,8 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </table>
       </div>
     </div>
-    <blockquote>"처음엔 가격 듣고 저렴이랑 비교해보다가, 프로모션 적용받으니 한 달에 만원 차이여서 계약했어요."
-      <footer>네이버 플레이스 방문자 리뷰</footer>
+    <blockquote><a class="quote-link" href="https://m.place.naver.com/place/1950394293/review/visitor" target="_blank" rel="noopener">"처음엔 가격 듣고 저렴이랑 비교해보다가, 프로모션 적용받으니 한 달에 만원 차이여서 계약했어요."</a>
+      <footer><a href="https://m.place.naver.com/place/1950394293/review/visitor" target="_blank" rel="noopener">네이버 플레이스 방문자 리뷰 보기</a></footer>
     </blockquote>
   </div>
 </section>

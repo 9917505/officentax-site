@@ -46,7 +46,7 @@ def label(r):
     for f in (r.get("종목", ""), r.get("업태", "")):
         first = re.split(r"[,/·\n]", f)[0].strip()
         if first:
-            return first[:20]
+            return first.replace("중계", "중개")[:20]
     return ""
 
 
@@ -63,7 +63,7 @@ def peer_html(r):
     y, m = r["입주연월"].split("-")
     age = f', {r["나이"]}세' if r["나이"].isdigit() else ""
     kind = {"법인": "법인", "개인": "개인사업자"}.get(r["형태"], r["형태"])
-    return (f'\n        <div class="peer"><b>{html.escape(r["대표"])} 대표{age}</b>'
+    return (f'\n        <div class="peer"><b>{html.escape(r["대표"])} 대표님{age}</b>'
             f'<span>{html.escape(label(r))} · {html.escape(kind)}</span>'
             f'<span class="since">입주 {y}년 {m}월</span></div>')
 
@@ -102,7 +102,7 @@ def main():
         items = "".join(
             f'\n      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/{v}" '
             f'title="쇼츠: {t}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" '
-            f'allowfullscreen></iframe></div><p>{t}</p></li>'
+            f'allowfullscreen></iframe></div></li>'
             for v, t in latest_shorts()
         )
         s = re.sub(r"(<!-- shorts:start -->).*?(\s*<!-- shorts:end -->)",

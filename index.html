@@ -397,6 +397,10 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
   .peer { padding: var(--space-sm) var(--space-md); }
 }
 @media (max-width: 40rem) { .shorts { grid-auto-columns: 72%; } }
+@media (max-width: 40rem) {
+  .awards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: var(--space-xs); }
+  .awards .slot { scroll-snap-align: start; }
+}
 .colophon .links a { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .colophon .links svg { flex: none; color: var(--color-brass-light); }
 .risk { margin-top: var(--space-lg); padding: var(--space-lg); background: var(--color-paper-hi); border: 1px solid var(--color-rule); border-left: 3px solid var(--color-green); border-radius: 0 var(--radius) var(--radius) 0; }

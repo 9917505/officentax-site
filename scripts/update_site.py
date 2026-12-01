@@ -36,6 +36,8 @@ def fetch_tenants():
         if not g or g in seen:
             continue
         seen.add(g)
+        a = r.get("나이", "").strip()
+        r["나이"] = a if a.isdigit() and int(a) < 100 else ""  # foreign or malformed ID numbers
         out.append(r)
     return out
 
@@ -80,7 +82,8 @@ def apply_tenants(s, today):
     except Exception as e:  # keep the page as is when the sheet is unavailable
         print("tenants skipped:", e)
         return s
-    dated = sorted((r for r in ts if re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])), key=lambda r: r["입주연월"])
+    dated = sorted((r for r in ts if re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])
+                    and r["대표"].strip()[:1] not in ("", "○") and label(r)), key=lambda r: r["입주연월"])
     two_years_ago = f"{today.year - 2}-{today.month:02d}"
     for sid, test in SITUATIONS.items():
         pick = [r for r in dated if test(r, two_years_ago)][:3]

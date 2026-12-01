@@ -5,8 +5,8 @@ import xml.etree.ElementTree as ET
 PAGE = "index.html"
 SHORTS_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHiIzZP7Oi8ssuGuV1w3ljrg"
 CAREER_BASE_YEAR = 2009  # 2026 -> 17 years; +1 every Jan 1
-TENANTS_CSV = ("https://docs.google.com/spreadsheets/d/1xf1nYCDnqXbwmSMjoUt1t9bhon01W6G9gREIG0KxuWE"
-               "/gviz/tq?tqx=out:csv&sheet=" + urllib.parse.quote("공개"))
+TENANTS_CSV = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vSFyTDYuYuZGHecuka6T9vzhv8Lw3sRckH8eixsxv1k4JEZ-Lpnh3CH4RH9kz_iv_waeSeKO65QoBo6"
+               "/pub?output=csv")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 

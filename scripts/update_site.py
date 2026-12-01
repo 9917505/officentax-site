@@ -65,14 +65,7 @@ def peer_html(r):
     kind = {"법인": "법인", "개인": "개인사업자"}.get(r["형태"], r["형태"])
     return (f'\n        <div class="peer"><b>{html.escape(r["대표"])} 대표{age}</b>'
             f'<span>{html.escape(label(r))} · {html.escape(kind)}</span>'
-            f'<span class="since">{opened(r)}입주 {y}년 {m}월</span></div>')
-
-
-def opened(r):
-    oy = r.get("개업연도", "").strip()
-    if not re.fullmatch(r"\d{4}", oy):
-        return ""
-    return f'{oy}년 {"법인 설립" if r["형태"] == "법인" else "개업"} · '
+            f'<span class="since">입주 {y}년 {m}월</span></div>')
 
 
 

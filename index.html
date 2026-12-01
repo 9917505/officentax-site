@@ -383,6 +383,11 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .short { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden; background: var(--color-night); box-shadow: var(--shadow-card); }
 .short iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 60rem) { .shorts { grid-auto-columns: 62%; } }
+@media (max-width: 40rem) {
+  .situ-tabs { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--space-md) * -1); padding: 0 var(--space-md) var(--space-2xs); scrollbar-width: none; }
+  .situ-tabs .chip { flex: none; scroll-snap-align: start; }
+  .peer { padding: var(--space-sm) var(--space-md); }
+}
 @media (max-width: 40rem) { .shorts { grid-auto-columns: 72%; } }
 .colophon .links a { display: inline-flex; align-items: center; gap: var(--space-xs); }
 .colophon .links svg { flex: none; color: var(--color-brass-light); }

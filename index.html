@@ -196,6 +196,10 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .record-col { display: flex; align-self: stretch; }
 .record-col .record { flex: 1; display: grid; grid-auto-rows: 1fr; }
 .record-col .record li { display: flex; align-items: center; padding-block: 0.6rem; }
+@media (max-width: 40rem) {
+  .record-col .record { grid-auto-rows: auto; }
+  .record-col .record li { padding-block: 0.3rem; font-size: var(--text-sm); line-height: 1.45; }
+}
 .record li::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 1px; background: var(--color-brass); }
 .awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); }
 .awards .slot { aspect-ratio: 3 / 4; font-size: var(--text-xs); }
@@ -607,7 +611,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
     <div class="record-col">
       <ul class="record">
         <li>성균관대 경영학과 졸업</li>
-        <li>2008년 세무사 시험 합격, <span data-career>17</span>년 경력</li>
+        <li><span>2008년 세무사 시험 합격, <span data-career>17</span>년 경력</span></li>
         <li>세무법인 송정택스 대표세무사</li>
         <li>송정택스 기장 고객 중 세무조사를 받은 곳 0건(직접 기장 수행 이후)</li>
         <li>前 GS그룹 세무자문</li>

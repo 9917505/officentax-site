@@ -20,7 +20,7 @@ def latest_shorts(n=4):
         title = re.sub(r"\s*#\S+", "", e.find("a:title", NS).text).strip().rstrip(".")
         out.append((vid, html.escape(title, quote=True)))
     if len(out) < n:
-        sys.exit(f"feed returned {len(out)} shorts, keeping page as is")
+        raise ValueError(f"feed returned {len(out)} shorts")
     return out
 
 
@@ -78,8 +78,11 @@ def apply_tenants(s, today):
     dated = sorted((r for r in ts if re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])
                     and r["대표"].strip()[:1] not in ("", "○") and label(r)), key=lambda r: r["입주연월"])
     two_years_ago = f"{today.year - 2}-{today.month:02d}"
-    for sid, test in SITUATIONS.items():
-        pick = [r for r in dated if test(r, two_years_ago)][:3]
+    used = set()  # show each tenant in one panel only; narrow situations pick first
+    for sid in ("s5", "s3", "s1", "s2", "s6"):
+        test = SITUATIONS[sid]
+        pick = [r for r in dated if r["그룹"] not in used and test(r, two_years_ago)][:3]
+        used.update(r["그룹"] for r in pick)
         if not pick:
             continue
         block = "".join(peer_html(r) for r in pick)
@@ -95,14 +98,17 @@ def apply_tenants(s, today):
 
 def main():
     s = open(PAGE, encoding="utf-8").read()
-    items = "".join(
-        f'\n      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/{v}" '
-        f'title="쇼츠: {t}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" '
-        f'allowfullscreen></iframe></div><p>{t}</p></li>'
-        for v, t in latest_shorts()
-    )
-    s = re.sub(r"(<!-- shorts:start -->).*?(\s*<!-- shorts:end -->)",
-               lambda m: m.group(1) + items + m.group(2), s, count=1, flags=re.S)
+    try:
+        items = "".join(
+            f'\n      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/{v}" '
+            f'title="쇼츠: {t}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" '
+            f'allowfullscreen></iframe></div><p>{t}</p></li>'
+            for v, t in latest_shorts()
+        )
+        s = re.sub(r"(<!-- shorts:start -->).*?(\s*<!-- shorts:end -->)",
+                   lambda m: m.group(1) + items + m.group(2), s, count=1, flags=re.S)
+    except Exception as e:  # keep the current shorts when the feed is unavailable
+        print("shorts skipped:", e)
     today = datetime.datetime.now(KST).date()
     s = apply_tenants(s, today)
     years = today.year - CAREER_BASE_YEAR

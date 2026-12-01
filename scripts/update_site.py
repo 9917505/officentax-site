@@ -1,10 +1,13 @@
 """Daily refresh: latest 4 YouTube shorts and career years in index.html."""
-import datetime, html, re, sys, urllib.request
+import csv, datetime, html, io, re, sys, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 PAGE = "index.html"
 SHORTS_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHiIzZP7Oi8ssuGuV1w3ljrg"
 CAREER_BASE_YEAR = 2009  # 2026 -> 17 years; +1 every Jan 1
+TENANTS_CSV = ("https://docs.google.com/spreadsheets/d/1xf1nYCDnqXbwmSMjoUt1t9bhon01W6G9gREIG0KxuWE"
+               "/gviz/tq?tqx=out:csv&sheet=" + urllib.parse.quote("공개"))
+KST = datetime.timezone(datetime.timedelta(hours=9))
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 
 
@@ -21,6 +24,79 @@ def latest_shorts(n=4):
     return out
 
 
+def fetch_tenants():
+    """Masked public rows: 그룹, 대표, 나이, 형태, 업태, 종목, 입주연월, 상품. One entry per tenant."""
+    raw = urllib.request.urlopen(TENANTS_CSV, timeout=30).read().decode("utf-8")
+    rows = list(csv.DictReader(io.StringIO(raw)))
+    if not rows or "#REF!" in raw:
+        raise ValueError("public tenant sheet not readable")
+    seen, out = set(), []
+    for r in rows:
+        g = r.get("그룹", "").strip()
+        if not g or g in seen:
+            continue
+        seen.add(g)
+        out.append(r)
+    return out
+
+
+def label(r):
+    for f in (r.get("종목", ""), r.get("업태", "")):
+        first = re.split(r"[,/·\n]", f)[0].strip()
+        if first:
+            return first[:20]
+    return ""
+
+
+SITUATIONS = {  # panel id -> test on a tenant row
+    "s1": lambda r, ym: "컨설팅" in r["종목"] + r["업태"],
+    "s2": lambda r, ym: re.search(r"전자상거래|통신판매|도매|소매|무역|수출|수입", r["종목"] + r["업태"]) is not None,
+    "s3": lambda r, ym: r["형태"] == "법인" and r["입주연월"] >= ym,
+    "s5": lambda r, ym: "여행" in r["종목"] + r["업태"],
+    "s6": lambda r, ym: r["나이"].isdigit() and int(r["나이"]) >= 60,
+}
+
+
+def peer_html(r):
+    y, m = r["입주연월"].split("-")
+    age = f', {r["나이"]}세' if r["나이"].isdigit() else ""
+    kind = {"법인": "법인", "개인": "개인사업자"}.get(r["형태"], r["형태"])
+    return (f'\n        <div class="peer"><b>{html.escape(r["대표"])} 대표{age}</b>'
+            f'<span>{html.escape(label(r))} · {html.escape(kind)}</span>'
+            f'<span class="since">{opened(r)}입주 {y}년 {m}월</span></div>')
+
+
+def opened(r):
+    oy = r.get("개업연도", "").strip()
+    if not re.fullmatch(r"\d{4}", oy):
+        return ""
+    return f'{oy}년 {"법인 설립" if r["형태"] == "법인" else "개업"} · '
+
+
+
+def apply_tenants(s, today):
+    try:
+        ts = fetch_tenants()
+    except Exception as e:  # keep the page as is when the sheet is unavailable
+        print("tenants skipped:", e)
+        return s
+    dated = sorted((r for r in ts if re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])), key=lambda r: r["입주연월"])
+    two_years_ago = f"{today.year - 2}-{today.month:02d}"
+    for sid, test in SITUATIONS.items():
+        pick = [r for r in dated if test(r, two_years_ago)][:3]
+        if not pick:
+            continue
+        block = "".join(peer_html(r) for r in pick)
+        s = re.sub(rf'(data-peers="{sid}">.*?<!-- peers:start -->).*?(\s*<!-- peers:end -->)',
+                   lambda m: m.group(1) + block + m.group(2), s, count=1, flags=re.S)
+    stats = {"total": len(ts), "person": sum(r["형태"] == "개인" for r in ts), "corp": sum(r["형태"] == "법인" for r in ts)}
+    for k, v in stats.items():
+        s = re.sub(rf'(data-stat="{k}">)\d+(<)', rf"\g<1>{v}\2", s)
+    y = today - datetime.timedelta(days=1)
+    s = re.sub(r'(data-stat="date">)[^<]*(<)', rf"\g<1>{y.year}년 {y.month}월 {y.day}일\2", s)
+    return s
+
+
 def main():
     s = open(PAGE, encoding="utf-8").read()
     items = "".join(
@@ -31,7 +107,9 @@ def main():
     )
     s = re.sub(r"(<!-- shorts:start -->).*?(\s*<!-- shorts:end -->)",
                lambda m: m.group(1) + items + m.group(2), s, count=1, flags=re.S)
-    years = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).year - CAREER_BASE_YEAR
+    today = datetime.datetime.now(KST).date()
+    s = apply_tenants(s, today)
+    years = today.year - CAREER_BASE_YEAR
     s = re.sub(r"<span data-career>\d+</span>", f"<span data-career>{years}</span>", s)
     s = re.sub(r'(<meta name="description" content=")\d+년 경력', rf"\g<1>{years}년 경력", s, count=1)
     open(PAGE, "w", encoding="utf-8").write(s)

@@ -29,7 +29,7 @@
   "description": "세무사가 직접 운영하는 노원역 4번 출구 1분 공유오피스. 비상주사무실, 자유석, 고정석, 1인실, 2인실.",
   "telephone": "0507-1349-0544",
   "address": { "@type": "PostalAddress", "streetAddress": "노해로 491 4층", "addressLocality": "노원구", "addressRegion": "서울특별시", "addressCountry": "KR" },
-  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "16:00" }],
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "17:00" }],
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "40" },
   "founder": { "@type": "Person", "name": "안태연", "jobTitle": "세무사" },
   "sameAs": ["https://blog.naver.com/biz_lounge", "https://www.youtube.com/@helptaxking", "https://www.helptax.kr/"]
@@ -324,6 +324,8 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .situ-panel ul.fit li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 10px; height: 2px; background: var(--color-brass); }
 .peers { display: grid; gap: var(--space-sm); align-content: start; }
 .peers h3 { font-size: var(--text-sm); font-family: var(--font-body); font-weight: 600; color: var(--color-muted); }
+.peers h3 small { font-weight: 400; margin-left: var(--space-2xs); }
+.peer .since { font-size: var(--text-xs, 0.8125rem); color: var(--color-muted); }
 .peer { padding: var(--space-md); background: var(--color-paper); border-radius: var(--radius); display: grid; gap: 2px; }
 .peer b { font-weight: 600; }
 .peer span { font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -473,11 +475,12 @@ a.slot--doc:hover { transform: translateY(-2px); }
           <li>매출이 생기기 시작하면 장부와 세금 문제를 운영자인 세무사에게 물어보실 수 있습니다. 기장은 입주 조건이 아닙니다.</li>
         </ul>
       </div>
-      <div class="peers">
-        <h3>같은 상황의 입주사</h3>
+      <div class="peers" data-peers="s1">
+        <h3>같은 상황의 입주사 <small>입주가 오래된 순</small></h3><!-- peers:start -->
         <div class="peer"><b>노○○ 대표, 55세</b><span>상품기획·마케팅 컨설팅, 2026년 법인 설립</span></div>
         <div class="peer"><b>김○○ 대표, 49세</b><span>안전환경 컨설팅, 2025년 개업</span></div>
         <div class="peer"><b>이○○ 대표, 51세</b><span>물류 컨설팅, 2026년 법인 설립</span></div>
+        <!-- peers:end -->
       </div>
     </div>
 
@@ -490,11 +493,12 @@ a.slot--doc:hover { transform: translateY(-2px); }
           <li>반품 택배를 이 주소로 받으셔야 한다면 계약 전에 먼저 말씀해 주세요. 따로 협의합니다.</li>
         </ul>
       </div>
-      <div class="peers">
-        <h3>같은 상황의 입주사</h3>
+      <div class="peers" data-peers="s2">
+        <h3>같은 상황의 입주사 <small>입주가 오래된 순</small></h3><!-- peers:start -->
         <div class="peer"><b>임○○ 대표, 54세</b><span>수출입·전자상거래 법인</span></div>
         <div class="peer"><b>유○○ 대표, 69세</b><span>전자상거래 개인사업자</span></div>
         <div class="peer"><b>설○○ 대표, 51세</b><span>의료기기 도매, 2025년 개업</span></div>
+        <!-- peers:end -->
       </div>
     </div>
 
@@ -507,11 +511,12 @@ a.slot--doc:hover { transform: translateY(-2px); }
           <li>설립 뒤 첫 부가세 신고, 직원 4대보험처럼 처음 겪는 일은 세무사에게 바로 물어보실 수 있습니다.</li>
         </ul>
       </div>
-      <div class="peers">
-        <h3>같은 상황의 입주사</h3>
+      <div class="peers" data-peers="s3">
+        <h3>같은 상황의 입주사 <small>입주가 오래된 순</small></h3><!-- peers:start -->
         <div class="peer"><b>이○○ 대표, 31세</b><span>소프트웨어 개발, 2026년 법인 설립</span></div>
         <div class="peer"><b>최○○ 대표, 26세</b><span>소프트웨어 개발, 2026년 법인 설립</span></div>
         <div class="peer"><b>강○○ 대표, 55세</b><span>실내건축, 2026년 법인 설립</span></div>
+        <!-- peers:end -->
       </div>
     </div>
 
@@ -526,7 +531,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
       <div class="peers">
         <h3>이런 분이 많습니다</h3>
-        <div class="peer"><b>190건</b><span>지금 이 주소로 이용 중인 계약</span></div>
+        <div class="peer"><b><span data-stat="total">189</span>건</b><span>지금 이 주소로 이용 중인 계약</span></div>
         <div class="peer"><b>"거래 방식이 안전해요" 21건</b><span>네이버 플레이스 방문자 리뷰 키워드</span></div>
       </div>
     </div>
@@ -540,11 +545,12 @@ a.slot--doc:hover { transform: translateY(-2px); }
           <li>지금 이 주소에는 여행업 등 신고·등록 업종도 입주해 있습니다.</li>
         </ul>
       </div>
-      <div class="peers">
-        <h3>같은 상황의 입주사</h3>
+      <div class="peers" data-peers="s5">
+        <h3>같은 상황의 입주사 <small>입주가 오래된 순</small></h3><!-- peers:start -->
         <div class="peer"><b>송○○ 대표, 36세</b><span>국내여행업 법인, 2025년</span></div>
         <div class="peer"><b>차○○ 대표, 63세</b><span>국외여행업 법인, 2026년</span></div>
         <div class="peer"><b>오○○ 대표, 67세</b><span>종합여행업 개인사업자</span></div>
+        <!-- peers:end -->
       </div>
     </div>
 
@@ -557,11 +563,12 @@ a.slot--doc:hover { transform: translateY(-2px); }
           <li>세금계산서, 우편, 해지할 때 할 일까지 계약 전에 모두 알려 드립니다.</li>
         </ul>
       </div>
-      <div class="peers">
-        <h3>같은 상황의 입주사</h3>
+      <div class="peers" data-peers="s6">
+        <h3>같은 상황의 입주사 <small>입주가 오래된 순</small></h3><!-- peers:start -->
         <div class="peer"><b>권○○ 대표, 67세</b><span>분석기기 도소매, 2024년 개업</span></div>
         <div class="peer"><b>김○○ 대표, 70세</b><span>부동산 컨설팅 법인, 2025년</span></div>
         <div class="peer"><b>유○○ 대표, 61세</b><span>소방용품 도매</span></div>
+        <!-- peers:end -->
       </div>
     </div>
 
@@ -768,7 +775,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <div><h3>요건 확인</h3><p>인허가, 등록, 신고가 필요한 업종은 상담 때 요건을 먼저 확인합니다. 제조업은 공장을 따로 두거나 위탁 생산하는 경우에 상담합니다.</p></div>
       <div><h3>입주 불가</h3><p>공유오피스업처럼 이 주소로 다시 공간을 빌려주는 업종은 받지 않습니다.</p></div>
     </div>
-    <p class="note" style="margin-top: var(--space-lg)">모든 업종의 사업자등록을 보장하지는 않습니다. 계약 수는 <span data-stat="date">2026년 11월</span> 기준입니다.</p>
+    <p class="note" style="margin-top: var(--space-lg)">모든 업종의 사업자등록을 보장하지는 않습니다. 계약 및 입주 현황은 <span data-stat="date">2026년 11월 30일</span> 기준입니다.</p>
   </div>
 </section>
 
@@ -861,7 +868,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <div class="slot"><img src="photos/10.jpg" alt="높은 파티션으로 나뉜 고정석과 파란 의자" loading="lazy" width="1536" height="1024"></div>
     </div>
     <ul class="rows">
-      <li><h3>상담 시간</h3><p>평일 오전 10시부터 오후 4시까지, 점심시간 12시~1시는 쉽니다. 상담은 1시간 정도 걸리니 네이버로 미리 예약하고 오세요.</p></li>
+      <li><h3>상담 시간</h3><p>평일 오전 10시부터 오후 5시까지, 점심시간 12시~1시는 쉽니다. 상담은 1시간 정도 걸리니 네이버로 미리 예약하고 오세요.</p></li>
       <li><h3>회의실</h3><p>평일 오전 10시부터 오후 6시까지 쓰실 수 있고, 오후 5시 전에 입장하셔야 합니다. 무료 한도를 넘으면 시간당 5,500원(VAT 포함)입니다.</p></li>
       <li><h3>좌석</h3><p>자유석, 높은 파티션과 1600mm 책상의 고정석, 1인실과 2인실이 있습니다. 매니저가 상주하고 냉난방은 따로 조절됩니다.</p></li>
       <li><h3>주차</h3><p>건물 주차장은 없습니다. 근처 와우쇼핑몰(노해로 507), 롯데백화점 등 유료 주차장을 이용하시면 됩니다.</p></li>
@@ -923,7 +930,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <li><span>전화</span><a href="tel:0507-1349-0544" class="num">0507-1349-0544</a></li>
       <li><span>카카오톡</span><a href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">채널에서 상담하기</a></li>
       <li><span>주소</span><span>서울 노원구 노해로 491 4층</span></li>
-      <li><span>상담 시간</span><span>평일 10:00~16:00, 점심 12:00~13:00</span></li>
+      <li><span>상담 시간</span><span>평일 10:00~17:00, 점심 12:00~13:00</span></li>
       <li><span>입주 확정</span><a href="register.html">상담을 마치셨다면 입주사 등록</a></li>
     </ul>
   </div>
@@ -948,7 +955,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
 
 <div class="bar" role="region" aria-label="상담 연락">
   <div class="container">
-    <p>노원역 1분, 세무사가 운영하는 공유오피스. 평일 10시~16시 상담</p>
+    <p>노원역 1분, 세무사가 운영하는 공유오피스. 평일 10시~17시 상담</p>
     <div class="actions">
       <a class="btn" href="tel:0507-1349-0544">전화</a>
       <a class="btn btn--kakao" href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">카톡 문의</a>

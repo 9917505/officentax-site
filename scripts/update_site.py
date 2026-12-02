@@ -42,6 +42,17 @@ def fetch_tenants():
     return out
 
 
+def fetch_metrics():
+    """Aggregate numbers from the 지표/값 columns of the same public sheet (no personal data)."""
+    raw = urllib.request.urlopen(TENANTS_CSV, timeout=30).read().decode("utf-8")
+    vals = {r.get("지표", "").strip(): r.get("값", "").strip() for r in csv.DictReader(io.StringIO(raw))}
+    out = {}
+    for key, name in (("renew", "재계약률(%)"), ("ended", "만료된 계약 수(갱신·상품전환·퇴실)")):
+        if vals.get(name, "").isdigit():
+            out[key] = int(vals[name])
+    return out
+
+
 def label(r):
     for f in (r.get("종목", ""), r.get("업태", "")):
         first = re.split(r"[,/·\n]", f)[0].strip()
@@ -88,9 +99,14 @@ def apply_tenants(s, today):
         block = "".join(peer_html(r) for r in pick)
         s = re.sub(rf'(data-peers="{sid}">.*?<!-- peers:start -->).*?(\s*<!-- peers:end -->)',
                    lambda m: m.group(1) + block + m.group(2), s, count=1, flags=re.S)
-    stats = {"total": len(ts), "person": sum(r["형태"] == "개인" for r in ts), "corp": sum(r["형태"] == "법인" for r in ts)}
+    stats = {"total": len(ts), "person": sum(r["형태"] == "개인" for r in ts), "corp": sum(r["형태"] == "법인" for r in ts),
+             "longterm": sum(bool(re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])) and r["입주연월"] <= two_years_ago for r in ts)}
+    try:
+        stats.update(fetch_metrics())
+    except Exception as e:  # keep the current renewal numbers
+        print("metrics skipped:", e)
     for k, v in stats.items():
-        s = re.sub(rf'(data-stat="{k}">)\d+(<)', rf"\g<1>{v}\2", s)
+        s = re.sub(rf'(data-stat="{k}">)[\d,]+(<)', rf"\g<1>{v:,}\2", s)
     y = today - datetime.timedelta(days=1)
     s = re.sub(r'(data-stat="date">)[^<]*(<)', rf"\g<1>{y.year}년 {y.month}월 {y.day}일\2", s)
     return s

@@ -147,8 +147,10 @@ img { max-width: 100%; display: block; }
 .ask { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); color: var(--color-brass); }
 .place { font-size: var(--text-sm); color: var(--color-ink-2); }
 .place strong { font-weight: 600; color: var(--color-green); }
-.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); max-width: 560px; }
-.trust div { display: grid; gap: var(--space-2xs); }
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); max-width: 680px; }
+.trust-note { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
+.hero .trust-note { color: var(--color-night-ink); opacity: .75; }
+.trust div { display: grid; gap: var(--space-2xs); align-content: start; }
 .trust b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-green); }
 .trust span { font-size: var(--text-sm); color: var(--color-muted); }
 .trust b span { font: inherit; color: inherit; }
@@ -206,10 +208,12 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .split > .awards { grid-column: 1 / -1; }
 
 /* tenants */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); max-width: 720px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-md); max-width: 960px; }
+.facts + .trust-note { margin-bottom: var(--space-xl); }
 .facts div { display: grid; gap: var(--space-2xs); padding: var(--space-lg); background: var(--color-paper-hi); border-radius: var(--radius); box-shadow: var(--shadow-card); }
 .facts b { font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); line-height: 1.1; color: var(--color-green); }
 .facts span { font-size: var(--text-sm); color: var(--color-muted); }
+.facts b span { font: inherit; color: inherit; }
 .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--space-md); }
 .case { border-top: 2px solid var(--color-green); padding-top: var(--space-sm); display: grid; gap: var(--space-2xs); }
 .case strong { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
@@ -307,7 +311,7 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
   .hero { padding-block: var(--space-2xl); }
   .trust { gap: var(--space-sm); }
   .trust b { font-size: var(--text-xl); }
-  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .price { padding: var(--space-lg); }
   .bar p { display: none; }
   .bar .actions { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
@@ -450,8 +454,10 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <div class="trust">
         <div><b class="num"><span data-career>17</span>년</b><span>세무조사 전문 경력</span></div>
         <div><b class="num">5.0</b><span>네이버 리뷰 40건</span></div>
+        <div><b class="num"><span data-stat="renew">76</span>%</b><span>재계약률</span></div>
         <div><b class="num">1분</b><span>노원역 4번 출구</span></div>
       </div>
+      <p class="trust-note">입주·재계약 현황은 <span data-stat="date">2026년 12월 1일</span> 기준입니다.</p>
     </div>
     <aside class="sheet crop" aria-label="운영자 소개">
       <div class="slot"><img src="photos/01.jpg" alt="운영자 안태연 세무사" width="780" height="585"></div>
@@ -708,7 +714,10 @@ a.slot--doc:hover { transform: translateY(-2px); }
       <div><b class="num" data-stat="total">189</b><span>현재 이용 중인 계약</span></div>
       <div><b class="num" data-stat="person">124</b><span>개인사업자</span></div>
       <div><b class="num" data-stat="corp">62</b><span>법인사업자</span></div>
+      <div><b class="num" data-stat="longterm">0</b><span>2년 넘게 이용 중</span></div>
+      <div><b class="num"><span data-stat="renew">76</span>%</b><span>재계약률</span></div>
     </div>
+    <p class="trust-note">재계약률은 지금까지 기간이 끝난 계약 <span data-stat="ended">1,079</span>건 가운데 재계약하거나 다른 상품으로 바꿔 계속 이용한 비율입니다. <span data-stat="date">2026년 12월 1일</span> 기준.</p>
 
     <div class="ind-tools" style="margin-top: var(--space-2xl)">
       <form class="ind-search" role="search" onsubmit="return false">

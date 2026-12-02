@@ -113,6 +113,10 @@ img { max-width: 100%; display: block; }
 .btn:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.hero .actions .btn, #operator .actions .btn, #video .actions .btn, .closing .actions .btn { width: 21rem; max-width: 100%; }
+.bar .actions .btn { width: 7.5rem; }
+.cta-note { margin-top: var(--space-sm); font-size: var(--text-sm); opacity: .8; }
+.record-top strong { color: var(--color-green); }
 .btn--primary { background: var(--color-green); border-color: var(--color-green); color: var(--color-green-ink); }
 .btn--primary:hover { background: var(--color-green-2); }
 .btn--kakao { background: var(--color-kakao); border-color: var(--color-kakao); color: var(--color-kakao-ink); }
@@ -447,20 +451,21 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container">
     <div class="hero-text">
       <p class="place"><strong>노원역 4번 출구 도보 1분</strong>, 서울 노원구 노해로 491 4층</p>
-      <p class="ask">비상주 사무실, 가장 싼 곳부터 찾고 계신가요?</p>
+      <p class="ask">공유오피스, 가장 싼 곳부터 찾고 계신가요?</p>
+      <p class="ask">대표님 <span data-stat="total">189</span>곳이 이미 이 주소를 쓰고 있습니다.</p>
       <h1 id="h1">주소를 맡기기 전에, 누가 운영하는지 확인하세요.</h1>
       <p class="lead"><span data-career>17</span>년 경력 세무조사 전문 세무사가 직접 운영합니다. 컨설팅, 온라인 판매, 소프트웨어, 여행업까지 <span data-stat="total">189</span>건의 계약이 이 주소를 쓰고 있습니다. 비상주 개인 월 33,333원부터(VAT 별도).</p>
       <div class="actions">
-        <a class="btn btn--primary" href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+        <a class="btn btn--primary" href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">업종만 보내고 입주 가능 여부 받기</a>
         <a class="btn" href="#price">이용료 보기</a>
       </div>
       <div class="trust">
         <div><b class="num"><span data-career>17</span>년</b><span>세무조사 전문 경력</span></div>
-        <div><b class="num">5.0</b><span>네이버 리뷰 40건</span></div>
-        <div><b class="num"><span data-stat="renew">76</span>%</b><span>재계약률</span></div>
+        <div><b class="num"><span data-stat="total">189</span>건</b><span>이 주소를 쓰는 계약</span></div>
+        <div><b class="num">38명</b><span>"친절해요"</span></div>
         <div><b class="num">1분</b><span>노원역 4번 출구</span></div>
       </div>
-      <p class="trust-note">입주·재계약 현황은 <span data-stat="date">2026년 12월 1일</span> 기준입니다.</p>
+      <p class="trust-note">계약 현황은 <span data-stat="date">2026년 12월 1일</span> 기준입니다.</p>
     </div>
     <aside class="sheet crop" aria-label="운영자 소개">
       <div class="slot"><img src="photos/01.jpg" alt="운영자 안태연 세무사" width="780" height="585"></div>
@@ -481,7 +486,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container">
     <div class="section-head">
       <h2 id="h-situ">혹시 대표님도 이런 상황이신가요?</h2>
-      <p>입주 상담 때 가장 많이 듣는 이야기 여섯 가지입니다. 가까운 것을 눌러 보세요. 같은 상황으로 지금 이 주소를 쓰고 있는 대표님들도 함께 보여 드립니다.</p>
+      <p>입주 상담 때 가장 많이 듣는 이야기 여섯 가지입니다. 가까운 것을 눌러 보세요. 대표님과 같은 상황으로 이미 이 주소를 쓰고 있는 분들을 함께 보여 드립니다.</p>
     </div>
     <div class="situ-tabs" role="tablist" aria-label="상황 고르기">
       <button class="chip" role="tab" id="t-s1" aria-controls="s1" aria-selected="true">퇴사 후 컨설팅 사업을 시작해요</button>
@@ -502,7 +507,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </ul>
       </div>
       <div class="peers" data-peers="s1">
-        <h3>같은 상황의 입주사</h3><!-- peers:start -->
+        <h3>대표님과 같은 상황으로 입주한 분들</h3><!-- peers:start -->
         <div class="peer"><b>신○○ 대표님, 49세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2021년 05월</span></div>
         <div class="peer"><b>조○○ 대표님, 47세</b><span>경영 컨설팅업 · 법인</span><span class="since">입주 2022년 01월</span></div>
         <div class="peer"><b>주○○ 대표님, 54세</b><span>부동산컨설팅 · 법인</span><span class="since">입주 2022년 05월</span></div>
@@ -520,7 +525,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </ul>
       </div>
       <div class="peers" data-peers="s2">
-        <h3>같은 상황의 입주사</h3><!-- peers:start -->
+        <h3>대표님과 같은 상황으로 입주한 분들</h3><!-- peers:start -->
         <div class="peer"><b>김○○ 대표님, 45세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 02월</span></div>
         <div class="peer"><b>유○○ 대표님, 69세</b><span>전자상거래 · 개인사업자</span><span class="since">입주 2021년 03월</span></div>
         <div class="peer"><b>박○○ 대표님, 64세</b><span>전자상거래 소매업 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
@@ -538,7 +543,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </ul>
       </div>
       <div class="peers" data-peers="s3">
-        <h3>같은 상황의 입주사</h3><!-- peers:start -->
+        <h3>대표님과 같은 상황으로 입주한 분들</h3><!-- peers:start -->
         <div class="peer"><b>지○○ 대표님, 54세</b><span>비거주용건물공급업 · 법인</span><span class="since">입주 2025년 03월</span></div>
         <div class="peer"><b>정○○ 대표님, 49세</b><span>보험 대리업 · 법인</span><span class="since">입주 2025년 06월</span></div>
         <div class="peer"><b>한○○ 대표님, 44세</b><span>정보통신업 · 법인</span><span class="since">입주 2025년 09월</span></div>
@@ -572,7 +577,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </ul>
       </div>
       <div class="peers" data-peers="s5">
-        <h3>같은 상황의 입주사</h3><!-- peers:start -->
+        <h3>대표님과 같은 상황으로 입주한 분들</h3><!-- peers:start -->
         <div class="peer"><b>김○○ 대표님, 65세</b><span>국내외여행사 · 법인</span><span class="since">입주 2021년 02월</span></div>
         <div class="peer"><b>지○○ 대표님, 52세</b><span>여행사업 · 법인</span><span class="since">입주 2022년 04월</span></div>
         <div class="peer"><b>김○○ 대표님, 53세</b><span>국내외여행업 · 개인사업자</span><span class="since">입주 2023년 01월</span></div>
@@ -590,7 +595,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         </ul>
       </div>
       <div class="peers" data-peers="s6">
-        <h3>같은 상황의 입주사</h3><!-- peers:start -->
+        <h3>대표님과 같은 상황으로 입주한 분들</h3><!-- peers:start -->
         <div class="peer"><b>김○○ 대표님, 65세</b><span>창호자재 · 개인사업자</span><span class="since">입주 2021년 08월</span></div>
         <div class="peer"><b>조○○ 대표님, 67세</b><span>부동산 중개 · 개인사업자</span><span class="since">입주 2024년 04월</span></div>
         <div class="peer"><b>노○○ 대표님, 64세</b><span>시설물유지관리공사업(경미한공사) · 개인사업자</span><span class="since">입주 2024년 10월</span></div>
@@ -609,7 +614,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container split">
     <div>
       <div class="section-head">
-        <h2 id="h-op">비즈라운지를 운영하는 세무사 안태연입니다</h2>
+        <h2 id="h-op">노원에서 자라고 노원에서 일하는 세무사, 안태연입니다.</h2>
       </div>
       <div class="prose">
         <p>노원은 제가 학창 시절을 보낸 곳이고, 열여덟 살에 세무사가 되기로 마음먹은 곳입니다. 서른 살에 종로에 있던 사무실을 노원세무서 앞으로 옮겼고, 지금은 노원역 초역세권에서 공유오피스를 운영하며 창업자분들에게 양질의 창업·세무서비스를 제공하고 있습니다.</p>
@@ -623,10 +628,10 @@ a.slot--doc:hover { transform: translateY(-2px); }
     </div>
     <div class="record-col">
       <ul class="record">
+        <li class="record-top"><strong>송정택스 직접 기장한 고객 중 세무조사 받은 곳 0건</strong></li>
         <li>성균관대 경영학과 졸업</li>
         <li><span>2008년 세무사 시험 합격, <span data-career>17</span>년 경력</span></li>
         <li>세무법인 송정택스 대표세무사</li>
-        <li>송정택스 기장 고객 중 세무조사를 받은 곳 0건(직접 기장 수행 이후)</li>
         <li>前 GS그룹 세무자문</li>
         <li>前 서울지방세무사회 연수교육위원</li>
         <li>前 국세심사위원</li>
@@ -650,7 +655,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
 <section class="section" id="video" aria-labelledby="h-video">
   <div class="container">
     <div class="section-head">
-      <h2 id="h-video">안태연 세무사의 최근 영상</h2>
+      <h2 id="h-video">계약 전에 운영자를 먼저 만나 보세요</h2>
       <p>유튜브 채널 "세무조사는 안태연 세무사"에서 상담 전에 운영자가 어떤 사람인지 먼저 보셔도 좋습니다.</p>
     </div>
     <div class="video-wrap">
@@ -675,6 +680,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container">
     <div class="section-head">
       <h2 id="h-cheap">월 1만원 아끼려다 주소를 다시 옮기실 건가요?</h2>
+      <p>차이는 한 달 1만원, 하루 330원 정도입니다.</p>
     </div>
     <div class="split">
       <div class="prose">
@@ -684,7 +690,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         <div class="risk">
           <h3>불량 사업자와 같은 주소지 사용을 조심해야 하는 이유</h3>
           <p>세무서 공무원은 주소로 납세지를 관할합니다. 따라서 같은 건물에 불량 사업자들이 많으면 같은 주소지를 사용하는 사업자들이 불필요한 세무간섭 등 피해를 볼 수 있습니다.</p>
-          <p>저희 비즈라운지 노원은 입주 심사를 통하여 사업자등록증만 필요한 불량 사업자 또는 체납사업자가 같은 주소지를 사용하는 것을 미리 방지합니다.</p>
+          <p>저희 비즈라운지 노원은 입주 심사를 통하여 사업자등록증만 필요한 불량 사업자 또는 체납사업자가 같은 주소지를 사용하는 것을 미리 방지합니다. 이 주소를 쓰는 대표님 모두를 지키기 위한 기준입니다.</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -702,7 +708,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
       </div>
     </div>
     <blockquote><a class="quote-link" href="https://m.place.naver.com/my/review/6a451ca770e28e21652e53fa" target="_blank" rel="noopener">"처음엔 가격 듣고 저렴이랑 비교해보다가, 프로모션 적용받으니 한 달에 만원 차이여서 계약했어요."</a>
-      <footer><a href="https://m.place.naver.com/my/review/6a451ca770e28e21652e53fa" target="_blank" rel="noopener">네이버 플레이스 방문자 리뷰 원문 보기</a></footer>
+      <footer><a href="https://m.place.naver.com/my/review/6a451ca770e28e21652e53fa" target="_blank" rel="noopener">네이버 예약 인증 리뷰, 2026년 7월 · 원문 보기</a></footer>
     </blockquote>
   </div>
 </section>
@@ -710,7 +716,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
 <section class="section" id="industry" aria-labelledby="h-ind">
   <div class="container">
     <div class="section-head">
-      <h2 id="h-ind">어떤 업종의 대표님들이 이 주소를 쓰고 있을까요?</h2>
+      <h2 id="h-ind">대표님 업종도 이미 이 주소에 있을까요?</h2>
       <p>지금 이용 중인 입주사 <span data-stat="total">189</span>곳 가운데 사업자등록증으로 업종을 확인한 <span data-stat="known">138</span>곳의 업종입니다. 대표님 업종을 검색하거나 분야를 눌러 보세요. 입주 상담 때는 매니저가 업종과 사업자등록 여부를 먼저 확인하고, 판단이 어려운 업종은 운영자가 직접 봅니다.</p>
     </div>
     <div class="facts">
@@ -822,7 +828,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
   <div class="container">
     <div class="section-head">
       <h2 id="h-price">비상주 이용료는 이렇습니다</h2>
-      <p>12개월 선납 신규 계약 기준입니다. 신규 계약은 6개월부터 가능합니다.</p>
+      <p>12개월 선납하시면 개인 6개월, 법인 3개월을 더 드립니다. 신규 계약 기준이며, 신규 계약은 6개월부터 가능합니다.</p>
     </div>
     <div class="prices">
       <article class="price crop">
@@ -841,7 +847,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         <ul class="terms">
           <li><span>12개월 선납</span><span class="num">960,000원</span></li>
           <li><span>무료 추가기간</span><span>3개월, 총 15개월</span></li>
-          <li><span>신규 법인 설립 지원</span><span class="num">법무사 수수료 300,000원</span></li>
+          <li><span>신규 법인 설립 지원</span><span class="num">법무사 수수료 300,000원, 비즈라운지가 대신 냅니다</span></li>
           <li><span>보증금</span><span class="num">300,000원</span></li>
         </ul>
         <a class="btn" href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">이 조건으로 상담하기</a>
@@ -915,7 +921,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
 <section class="section" aria-labelledby="h-review">
   <div class="container">
     <div class="section-head">
-      <h2 id="h-review">네이버 플레이스 방문자 리뷰 40건, 평점 5.0</h2>
+      <h2 id="h-review">다녀가신 40명이 평점 5.0을 주셨습니다</h2>
     </div>
     <ul class="kw" aria-label="리뷰 키워드">
       <li><span>친절해요</span><span class="bar"><i style="width: 100%"></i></span><span class="num">38</span></li>
@@ -961,6 +967,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
         <a class="btn btn--primary" href="http://pf.kakao.com/_AYxgxab/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
         <a class="btn" href="https://m.place.naver.com/place/1950394293/ticket" target="_blank" rel="noopener">네이버로 방문 예약</a>
       </div>
+      <p class="cta-note">보내셔도 계약하실 의무는 없습니다.</p>
     </div>
     <ul class="contact">
       <li><span>전화</span><a href="tel:0507-1349-0544" class="num">0507-1349-0544</a></li>

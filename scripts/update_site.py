@@ -55,13 +55,11 @@ def fetch_metrics():
 
 
 def seats_text(m):
-    """'고정석 4석 · 1인실 2실 · 2인실 만실' from the vacancy counts; None if any count is missing."""
+    """{'fixed': '4석', 'single': '2실', 'double': '만실'} from the vacancy counts; None if any count is missing."""
     if not all(k in m for k in ("fixed", "single", "double")):
         return None
-    parts = [(f"고정석 {m['fixed']}석" if m["fixed"] else "고정석 만실"),
-             (f"1인실 {m['single']}실" if m["single"] else "1인실 만실"),
-             (f"2인실 {m['double']}실" if m["double"] else "2인실 만실")]
-    return " · ".join(parts)
+    unit = {"fixed": "석", "single": "실", "double": "실"}
+    return {k: (f"{m[k]}{unit[k]}" if m[k] else "만실") for k in unit}
 
 
 def label(r):
@@ -116,8 +114,8 @@ def apply_tenants(s, today):
         m = fetch_metrics()
         stats.update({k: m[k] for k in ("renew", "ended") if k in m})
         seats = seats_text(m)
-        if seats:
-            s = re.sub(r'(data-seats>)[^<]*(<)', rf"\g<1>{seats}\2", s)
+        for k, v in (seats or {}).items():
+            s = re.sub(rf'(data-seat="{k}">)[^<]*(<)', rf"\g<1>{v}\2", s)
     except Exception as e:  # keep the current numbers
         print("metrics skipped:", e)
     for k, v in stats.items():

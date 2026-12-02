@@ -28,7 +28,7 @@ def fetch_tenants():
     """Masked public rows: 그룹, 대표, 나이, 형태, 업태, 종목, 입주연월, 상품. One entry per tenant."""
     raw = urllib.request.urlopen(TENANTS_CSV, timeout=30).read().decode("utf-8")
     rows = list(csv.DictReader(io.StringIO(raw)))
-    if not rows or "#REF!" in raw:
+    if not rows or any("#REF!" in (r.get("그룹") or "") for r in rows):
         raise ValueError("public tenant sheet not readable")
     seen, out = set(), []
     for r in rows:
@@ -47,10 +47,21 @@ def fetch_metrics():
     raw = urllib.request.urlopen(TENANTS_CSV, timeout=30).read().decode("utf-8")
     vals = {r.get("지표", "").strip(): r.get("값", "").strip() for r in csv.DictReader(io.StringIO(raw))}
     out = {}
-    for key, name in (("renew", "재계약률(%)"), ("ended", "만료된 계약 수(갱신·상품전환·퇴실)")):
+    for key, name in (("renew", "재계약률(%)"), ("ended", "만료된 계약 수(갱신·상품전환·퇴실)"),
+                      ("fixed", "고정석 빈자리"), ("single", "1인실 빈방"), ("double", "2인실 빈방")):
         if vals.get(name, "").isdigit():
             out[key] = int(vals[name])
     return out
+
+
+def seats_text(m):
+    """'고정석 4석 · 1인실 2실 · 2인실 만실' from the vacancy counts; None if any count is missing."""
+    if not all(k in m for k in ("fixed", "single", "double")):
+        return None
+    parts = [(f"고정석 {m['fixed']}석" if m["fixed"] else "고정석 만실"),
+             (f"1인실 {m['single']}실" if m["single"] else "1인실 만실"),
+             (f"2인실 {m['double']}실" if m["double"] else "2인실 만실")]
+    return " · ".join(parts)
 
 
 def label(r):
@@ -102,8 +113,12 @@ def apply_tenants(s, today):
     stats = {"total": len(ts), "person": sum(r["형태"] == "개인" for r in ts), "corp": sum(r["형태"] == "법인" for r in ts),
              "longterm": sum(bool(re.fullmatch(r"\d{4}-\d{2}", r["입주연월"])) and r["입주연월"] <= two_years_ago for r in ts)}
     try:
-        stats.update(fetch_metrics())
-    except Exception as e:  # keep the current renewal numbers
+        m = fetch_metrics()
+        stats.update({k: m[k] for k in ("renew", "ended") if k in m})
+        seats = seats_text(m)
+        if seats:
+            s = re.sub(r'(data-seats>)[^<]*(<)', rf"\g<1>{seats}\2", s)
+    except Exception as e:  # keep the current numbers
         print("metrics skipped:", e)
     for k, v in stats.items():
         s = re.sub(rf'(data-stat="{k}">)[\d,]+(<)', rf"\g<1>{v:,}\2", s)

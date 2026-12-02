@@ -148,6 +148,9 @@ img { max-width: 100%; display: block; }
 .place { font-size: var(--text-sm); color: var(--color-ink-2); }
 .place strong { font-weight: 600; color: var(--color-green); }
 .trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); max-width: 680px; }
+.seats-left { margin-top: var(--space-xs); }
+.seats-left b { color: var(--color-green); }
+.seats-left small { color: var(--color-muted); }
 .trust-note { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
 .hero .trust-note { color: var(--color-night-ink); opacity: .75; }
 .trust div { display: grid; gap: var(--space-2xs); align-content: start; }
@@ -903,7 +906,7 @@ a.slot--doc:hover { transform: translateY(-2px); }
     <ul class="rows">
       <li><h3>상담 시간</h3><p>평일 오전 10시부터 오후 5시까지, 점심시간 12시~1시는 쉽니다. 상담은 1시간 정도 걸리니 네이버로 미리 예약하고 오세요.</p></li>
       <li><h3>회의실</h3><p>평일 오전 10시부터 오후 6시까지 쓰실 수 있고, 오후 5시 전에 입장하셔야 합니다. 무료 한도를 넘으면 시간당 5,500원(VAT 포함)입니다.</p></li>
-      <li><h3>좌석</h3><p>자유석, 높은 파티션과 1600mm 책상의 고정석, 1인실과 2인실이 있습니다. 매니저가 상주하고 냉난방은 따로 조절됩니다.</p></li>
+      <li><h3>좌석</h3><p>자유석, 높은 파티션과 1600mm 책상의 고정석, 1인실과 2인실이 있습니다. 매니저가 상주하고 냉난방은 따로 조절됩니다.</p><p class="seats-left"><b>지금 남은 자리</b> <span data-seats>고정석 4석 · 1인실 2실 · 2인실 만실</span> <small>(<span data-stat="date">2026년 12월 1일</span> 기준)</small></p></li>
       <li><h3>주차</h3><p>건물 주차장은 없습니다. 근처 와우쇼핑몰(노해로 507), 롯데백화점 등 유료 주차장을 이용하시면 됩니다.</p></li>
     </ul>
   </div>

@@ -218,6 +218,13 @@ blockquote footer { margin-top: var(--space-sm); font-family: var(--font-body); 
 .awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); }
 .awards .slot { aspect-ratio: 3 / 4; font-size: var(--text-xs); }
 .split > .awards { grid-column: 1 / -1; }
+@media (min-width: 60.0625rem) {
+  .op-grid { row-gap: 0; }
+  .op-grid > .section-head { grid-column: 1; }
+  .op-grid > .op-body { grid-column: 1; grid-row: 2; }
+  .op-grid > .record-col { grid-column: 2; grid-row: 2; }
+  .op-grid > .awards { margin-top: var(--space-2xl); }
+}
 
 /* tenants */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-md); max-width: 960px; }
@@ -616,11 +623,11 @@ a.slot--doc:hover { transform: translateY(-2px); }
 </section>
 
 <section class="section" id="operator" aria-labelledby="h-op">
-  <div class="container split">
-    <div>
-      <div class="section-head">
+  <div class="container split op-grid">
+    <div class="section-head">
         <h2 id="h-op">노원에서 자라고 노원에서 일하는 세무사, 안태연입니다.</h2>
-      </div>
+    </div>
+    <div class="op-body">
       <div class="prose">
         <p>노원은 제가 학창 시절을 보낸 곳이고, 열여덟 살에 세무사가 되기로 마음먹은 곳입니다. 서른 살에 종로에 있던 사무실을 노원세무서 앞으로 옮겼고, 지금은 노원역 초역세권에서 공유오피스를 운영하며 창업자분들에게 양질의 창업·세무서비스를 제공하고 있습니다.</p>
         <p>세무 일을 하면서 사업 초기에 주소 문제로 고생하는 분들을 많이 봤습니다. 싼 곳을 골랐다가 주소를 다시 옮기기도 하고, 같은 주소를 쓰는 다른 사업자 때문에 세무서에서 불필요한 연락을 받기도 합니다.</p>

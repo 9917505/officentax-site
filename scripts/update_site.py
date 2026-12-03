@@ -12,8 +12,10 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 
 
 def latest_shorts(n=4):
+    """Returns (channel name, [(video id, title)]) from the shorts playlist feed."""
     req = urllib.request.Request(SHORTS_FEED, headers={"User-Agent": "Mozilla/5.0"})
     root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+    channel = (root.findtext("a:author/a:name", "", NS) or "").strip()
     out = []
     for e in root.findall("a:entry", NS)[:n]:
         vid = e.find("yt:videoId", NS).text
@@ -21,7 +23,7 @@ def latest_shorts(n=4):
         out.append((vid, html.escape(title, quote=True)))
     if len(out) < n:
         raise ValueError(f"feed returned {len(out)} shorts")
-    return out
+    return channel, out
 
 
 def fetch_tenants():
@@ -128,11 +130,15 @@ def apply_tenants(s, today):
 def main():
     s = open(PAGE, encoding="utf-8").read()
     try:
+        channel, shorts = latest_shorts()
+        if channel:  # keep the page's channel name in step with YouTube
+            s = re.sub(r"<span data-channel>[^<]*</span>",
+                       f"<span data-channel>{html.escape(channel)}</span>", s)
         items = "".join(
             f'\n      <li><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/{v}" '
             f'title="쇼츠: {t}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" '
             f'allowfullscreen></iframe></div></li>'
-            for v, t in latest_shorts()
+            for v, t in shorts
         )
         s = re.sub(r"(<!-- shorts:start -->).*?(\s*<!-- shorts:end -->)",
                    lambda m: m.group(1) + items + m.group(2), s, count=1, flags=re.S)
